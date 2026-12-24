@@ -90,6 +90,16 @@ def main() -> None:
         "noisy_rules": [{"title": rules[rid]["title"], "level": rules[rid]["level"], "recordings": c} for c, rid in noisy],
         "triage": triage, "by_tactic": by_tactic, "per_recording": per,
     }  # fmt: skip
+    # What the page shows for each recording: every rule that fired, with what it needs to rank.
+    site = [{"id": rec["id"], "title": rec["title"], "techniques": rec["techniques"], "tactics": rec["tactics"],
+             "fired": [[rules[rid]["title"], rules[rid]["level"], seen_in[rid] - 1, cnt,
+                        matches(set(rules[rid]["techniques"]), frozenset(rec["techniques"])),
+                        rules[rid]["techniques"]] for rid, cnt in rec["fired"].items()]}
+            for rec in recs]  # fmt: skip
+    (ROOT / "docs" / "site").mkdir(parents=True, exist_ok=True)
+    (ROOT / "docs" / "site" / "recordings.json").write_text(
+        json.dumps(site, separators=(",", ":")) + "\n"
+    )
     # How often each rule fired across the recordings, shipped for `rasad scan` to rank by.
     rarity = {"recordings": n, "fired_in": dict(sorted(seen_in.items()))}
     (ROOT / "src" / "rasad" / "rarity.json").write_text(json.dumps(rarity, indent=0) + "\n")
