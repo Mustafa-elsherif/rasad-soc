@@ -42,3 +42,16 @@ jobs:
           cp docs/results.json /tmp/recorded.json
           python scripts/evaluate.py
           python -c "import json; a=json.load(open('/tmp/recorded.json')); b=json.load(open('docs/results.json')); assert a['detected']==b['detected'] and a['triage']==b['triage'], 'the replay changed'"
+
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The image fetches the pinned sources and finds Mimikatz
+        run: |
+          docker build -t rasad .
+          docker run --rm rasad sh -c 'rasad fetch >/dev/null && rasad scan data/Security-Datasets/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip' | tee out.txt
+          grep -qi mimikatz out.txt
