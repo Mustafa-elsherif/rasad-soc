@@ -1,0 +1,2248 @@
+{
+ "recordings": 99,
+ "events": 757375,
+ "rules_loaded": 2425,
+ "rules_refused": {
+  "no events of its log source": 1
+ },
+ "rules_that_fired": 248,
+ "detected": 65,
+ "detected_share": 0.6566,
+ "median_rules_fired": 5,
+ "median_alerts": 17,
+ "noisy_rules": [
+  {
+   "title": "User Logoff Event",
+   "level": "informational",
+   "recordings": 70
+  }
+ ],
+ "triage": {
+  "Sigma level": {
+   "recordings": 65,
+   "first": 0.4923,
+   "top_3": 0.8615,
+   "median_rank": 1.5,
+   "mrr": 0.6706
+  },
+  "Rarity": {
+   "recordings": 65,
+   "first": 0.6154,
+   "top_3": 0.9077,
+   "median_rank": 1.33,
+   "mrr": 0.7351
+  },
+  "Level, then rarity": {
+   "recordings": 65,
+   "first": 0.6615,
+   "top_3": 0.9231,
+   "median_rank": 1.0,
+   "mrr": 0.7876
+  },
+  "Rarity, then level": {
+   "recordings": 65,
+   "first": 0.6615,
+   "top_3": 0.9231,
+   "median_rank": 1.0,
+   "mrr": 0.7895
+  },
+  "Most alerts first": {
+   "recordings": 65,
+   "first": 0.2769,
+   "top_3": 0.6615,
+   "median_rank": 2.33,
+   "mrr": 0.4985
+  }
+ },
+ "by_tactic": {
+  "Execution": {
+   "recordings": 18,
+   "detected": 14
+  },
+  "Persistence": {
+   "recordings": 12,
+   "detected": 11
+  },
+  "Privilege escalation": {
+   "recordings": 13,
+   "detected": 10
+  },
+  "Defense evasion": {
+   "recordings": 32,
+   "detected": 20
+  },
+  "Credential access": {
+   "recordings": 20,
+   "detected": 16
+  },
+  "Discovery": {
+   "recordings": 10,
+   "detected": 4
+  },
+  "Lateral movement": {
+   "recordings": 26,
+   "detected": 16
+  },
+  "Collection": {
+   "recordings": 2,
+   "detected": 1
+  }
+ },
+ "per_recording": [
+  {
+   "id": "SDWIN-190301125905",
+   "title": "Empire Powerview Add-DomainObjectAcl",
+   "events": 9002,
+   "techniques": [
+    "T1222",
+    "T1222.001"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 4,
+   "alerts": 44,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190301174830",
+   "title": "Empire DCSync",
+   "events": 8465,
+   "techniques": [
+    "T1003",
+    "T1003.006"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 3,
+   "alerts": 11,
+   "detected": true,
+   "matching_rules": [
+    "Active Directory Replication from Non Machine Account - DcSync Indicator"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-190319020147",
+   "title": "Empire Net Local Administrators Group",
+   "events": 884,
+   "techniques": [
+    "T1069",
+    "T1069.001"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 2,
+   "alerts": 8,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190319020729",
+   "title": "Empire Net Local Users",
+   "events": 1907,
+   "techniques": [
+    "T1087",
+    "T1087.001"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 2,
+   "alerts": 7,
+   "detected": true,
+   "matching_rules": [
+    "Local Accounts Discovery"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-190319021158",
+   "title": "Empire Net Domain Users",
+   "events": 633,
+   "techniques": [
+    "T1087",
+    "T1087.002"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 2,
+   "alerts": 6,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190319023812",
+   "title": "Empire Userland Registry Run Keys",
+   "events": 40569,
+   "techniques": [
+    "T1547",
+    "T1547.001"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "rules_fired": 33,
+   "alerts": 296,
+   "detected": true,
+   "matching_rules": [
+    "CurrentVersion Autorun Keys Modification",
+    "Suspicious PowerShell In Registry Run Keys"
+   ],
+   "rank: Sigma level": 11.67,
+   "rank: Rarity": 8.5,
+   "rank: Level, then rarity": 10.0,
+   "rank: Rarity, then level": 8.0,
+   "rank: Most alerts first": 21.33
+  },
+  {
+   "id": "SDWIN-190319024742",
+   "title": "Empire Userland Scheduled Tasks",
+   "events": 1297,
+   "techniques": [
+    "T1053",
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "rules_fired": 5,
+   "alerts": 15,
+   "detected": true,
+   "matching_rules": [
+    "Scheduled Task Creation Via Schtasks.EXE",
+    "Suspicious Command Patterns In Scheduled Task Creation"
+   ],
+   "rank: Sigma level": 2.0,
+   "rank: Rarity": 2.33,
+   "rank: Level, then rarity": 2.5,
+   "rank: Rarity, then level": 2.5,
+   "rank: Most alerts first": 2.67
+  },
+  {
+   "id": "SDWIN-190319131123",
+   "title": "Empire Over-Pass-The-Hash",
+   "events": 10271,
+   "techniques": [
+    "T1550",
+    "T1550.002"
+   ],
+   "tactics": [
+    "TA0005",
+    "TA0008"
+   ],
+   "rules_fired": 11,
+   "alerts": 181,
+   "detected": true,
+   "matching_rules": [
+    "Outgoing Logon with New Credentials",
+    "Pass the Hash Activity 2",
+    "Successful Overpass the Hash Attempt"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 6.0
+  },
+  {
+   "id": "SDWIN-190319145126",
+   "title": "Rubeus Userland ASKTGT PTT",
+   "events": 1179,
+   "techniques": [
+    "T1003",
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 4,
+   "alerts": 12,
+   "detected": true,
+   "matching_rules": [
+    "HackTool - Rubeus Execution"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 2.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-190403133337",
+   "title": "IKEEXT Remote Service DLL Hijack",
+   "events": 6349,
+   "techniques": [
+    "T1574",
+    "T1574.001"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 13,
+   "alerts": 218,
+   "detected": true,
+   "matching_rules": [
+    "Creation Of Non-Existent System DLL",
+    "Potential DLL Sideloading Of Non-Existent DLLs From System Folders"
+   ],
+   "rank: Sigma level": 2.0,
+   "rank: Rarity": 1.33,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 4.0
+  },
+  {
+   "id": "SDWIN-190518182022",
+   "title": "Empire VBS Execution",
+   "events": 2067,
+   "techniques": [
+    "T1059",
+    "T1059.005"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "rules_fired": 10,
+   "alerts": 17,
+   "detected": true,
+   "matching_rules": [
+    "HackTool - Empire PowerShell Launch Parameters",
+    "Net WebClient Casing Anomalies",
+    "New PowerShell Instance Created",
+    "Non Interactive PowerShell Process Spawned",
+    "Suspicious Execution of Powershell with Base64",
+    "Suspicious PowerShell Invocation From Script Engines",
+    "Suspicious PowerShell Invocations - Specific"
+   ],
+   "rank: Sigma level": 1.25,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.33
+  },
+  {
+   "id": "SDWIN-190518184306",
+   "title": "Empire Elevated WMI Eventing",
+   "events": 79896,
+   "techniques": [
+    "T1546",
+    "T1546.003"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0004"
+   ],
+   "rules_fired": 33,
+   "alerts": 377,
+   "detected": true,
+   "matching_rules": [
+    "WMI Event Subscription",
+    "WMI Persistence",
+    "WMI Persistence - Command Line Event Consumer"
+   ],
+   "rank: Sigma level": 5.5,
+   "rank: Rarity": 3.0,
+   "rank: Level, then rarity": 2.0,
+   "rank: Rarity, then level": 2.0,
+   "rank: Most alerts first": 8.33
+  },
+  {
+   "id": "SDWIN-190518200432",
+   "title": "Empire PSInject",
+   "events": 5898,
+   "techniques": [
+    "T1055",
+    "T1055.003"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 11,
+   "alerts": 201,
+   "detected": true,
+   "matching_rules": [
+    "Network Connection Initiated Via Notepad.EXE",
+    "Remote Thread Creation In Uncommon Target Image"
+   ],
+   "rank: Sigma level": 2.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-190518201207",
+   "title": "Empire Shell Net Domain Admins",
+   "events": 1749,
+   "techniques": [
+    "T1069",
+    "T1069.002"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 3,
+   "alerts": 16,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190518201922",
+   "title": "Empire WDigest Downgrade",
+   "events": 2710,
+   "techniques": [
+    "T1112"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 2,
+   "alerts": 21,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190518202151",
+   "title": "Empire Mimikatz LogonPasswords",
+   "events": 6026,
+   "techniques": [
+    "T1003",
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 4,
+   "alerts": 15,
+   "detected": true,
+   "matching_rules": [
+    "LSASS Access From Non System Account",
+    "Potentially Suspicious AccessMask Requested From LSASS"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.5
+  },
+  {
+   "id": "SDWIN-190518203650",
+   "title": "Empire Enable RDP",
+   "events": 2668,
+   "techniques": [
+    "T1112"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 5,
+   "alerts": 26,
+   "detected": true,
+   "matching_rules": [
+    "Potential Tampering With RDP Related Registry Keys Via Reg.EXE",
+    "RDP Sensitive Settings Changed to Zero"
+   ],
+   "rank: Sigma level": 1.5,
+   "rank: Rarity": 1.33,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.5
+  },
+  {
+   "id": "SDWIN-190518210125",
+   "title": "Empire Invoke SMBExec",
+   "events": 7504,
+   "techniques": [
+    "T1021",
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 19,
+   "alerts": 40,
+   "detected": true,
+   "matching_rules": [
+    "CobaltStrike Service Installations - Security",
+    "Potential CobaltStrike Service Installations - Registry"
+   ],
+   "rank: Sigma level": 4.0,
+   "rank: Rarity": 1.33,
+   "rank: Level, then rarity": 1.33,
+   "rank: Rarity, then level": 1.33,
+   "rank: Most alerts first": 12.67
+  },
+  {
+   "id": "SDWIN-190518210652",
+   "title": "Empire Invoke PsExec",
+   "events": 4348,
+   "techniques": [
+    "T1021"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 19,
+   "alerts": 36,
+   "detected": true,
+   "matching_rules": [
+    "CobaltStrike Service Installations - Security",
+    "Potential CobaltStrike Service Installations - Registry"
+   ],
+   "rank: Sigma level": 4.33,
+   "rank: Rarity": 1.33,
+   "rank: Level, then rarity": 1.33,
+   "rank: Rarity, then level": 1.33,
+   "rank: Most alerts first": 12.0
+  },
+  {
+   "id": "SDWIN-190518211052",
+   "title": "Empire Invoke DCOM ShellWindows",
+   "events": 32706,
+   "techniques": [
+    "T1021",
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 12,
+   "alerts": 28,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190518211456",
+   "title": "Empire Invoke PSRemoting",
+   "events": 2744,
+   "techniques": [
+    "T1021",
+    "T1021.006"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 15,
+   "alerts": 33,
+   "detected": true,
+   "matching_rules": [
+    "Potential Remote PowerShell Session Initiated",
+    "Remote PowerShell Session Host Process (WinRM)",
+    "Suspicious WSMAN Provider Image Loads"
+   ],
+   "rank: Sigma level": 4.0,
+   "rank: Rarity": 2.33,
+   "rank: Level, then rarity": 2.5,
+   "rank: Rarity, then level": 2.5,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-190518213907",
+   "title": "Empire Invoke Execute MSBuild",
+   "events": 4559,
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 18,
+   "alerts": 40,
+   "detected": true,
+   "matching_rules": [
+    "WmiPrvSE Spawned A Process"
+   ],
+   "rank: Sigma level": 9.0,
+   "rank: Rarity": 3.0,
+   "rank: Level, then rarity": 7.0,
+   "rank: Rarity, then level": 3.0,
+   "rank: Most alerts first": 14.5
+  },
+  {
+   "id": "SDWIN-190518221344",
+   "title": "Empire Invoke DLLInjection",
+   "events": 12200,
+   "techniques": [
+    "T1055",
+    "T1055.001"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 11,
+   "alerts": 463,
+   "detected": true,
+   "matching_rules": [
+    "Remote Thread Creation In Uncommon Target Image"
+   ],
+   "rank: Sigma level": 4.5,
+   "rank: Rarity": 2.0,
+   "rank: Level, then rarity": 2.0,
+   "rank: Rarity, then level": 2.0,
+   "rank: Most alerts first": 10.0
+  },
+  {
+   "id": "SDWIN-190518224039",
+   "title": "Empire Find Local Admin Access",
+   "events": 4570,
+   "techniques": [
+    "T1069",
+    "T1069.001"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 4,
+   "alerts": 77,
+   "detected": true,
+   "matching_rules": [
+    "Malicious PowerShell Commandlets - PoshModule"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 3.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 3.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-190518230752",
+   "title": "Empire Mimikatz Extract Kerberos Keys",
+   "events": 13199,
+   "techniques": [
+    "T1003",
+    "T1003.004"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 3,
+   "alerts": 4,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190518235535",
+   "title": "Empire Mimikatz Backup Keys",
+   "events": 7887,
+   "techniques": [
+    "T1003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 4,
+   "alerts": 11,
+   "detected": true,
+   "matching_rules": [
+    "DPAPI Domain Backup Key Extraction"
+   ],
+   "rank: Sigma level": 1.5,
+   "rank: Rarity": 1.5,
+   "rank: Level, then rarity": 1.5,
+   "rank: Rarity, then level": 1.5,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-190519005224",
+   "title": "Empire Remote Get Session",
+   "events": 5047,
+   "techniques": [
+    "T1049"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 4,
+   "alerts": 304,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190625103712",
+   "title": "Empire Mimikatz SAM Extract Hashes",
+   "events": 12349,
+   "techniques": [
+    "T1003",
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 3,
+   "alerts": 15,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-190625133822",
+   "title": "Empire Reg Dump SAM Hive",
+   "events": 738,
+   "techniques": [
+    "T1003",
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 2,
+   "alerts": 3,
+   "detected": true,
+   "matching_rules": [
+    "Dumping of Sensitive Hives Via Reg.EXE"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-191027055035",
+   "title": "RDP TaskManager LSASS Dump",
+   "events": 5489,
+   "techniques": [
+    "T1003",
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 6,
+   "alerts": 20,
+   "detected": true,
+   "matching_rules": [
+    "LSASS Access From Non System Account",
+    "LSASS Process Memory Dump Creation Via Taskmgr.EXE",
+    "LSASS Process Memory Dump Files",
+    "Potential Credential Dumping Activity Via LSASS"
+   ],
+   "rank: Sigma level": 1.33,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-191027223020",
+   "title": "Covenant ShellCmd InstallUtil",
+   "events": 1730,
+   "techniques": [
+    "T1218",
+    "T1218.004"
+   ],
+   "tactics": [
+    "TA0005",
+    "TA0002"
+   ],
+   "rules_fired": 4,
+   "alerts": 19,
+   "detected": true,
+   "matching_rules": [
+    "Unsigned DLL Loaded by Windows Utility"
+   ],
+   "rank: Sigma level": 2.5,
+   "rank: Rarity": 2.5,
+   "rank: Level, then rarity": 3.0,
+   "rank: Rarity, then level": 3.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-191225045202",
+   "title": "Empire Invoke InternalMonologue",
+   "events": 1635,
+   "techniques": [
+    "T1112"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 4,
+   "alerts": 88,
+   "detected": true,
+   "matching_rules": [
+    "NetNTLM Downgrade Attack",
+    "NetNTLM Downgrade Attack - Registry"
+   ],
+   "rank: Sigma level": 1.33,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-200609225055",
+   "title": "MSF Record Mic",
+   "events": 6202,
+   "techniques": [
+    "T1123"
+   ],
+   "tactics": [
+    "TA0009"
+   ],
+   "rules_fired": 5,
+   "alerts": 27,
+   "detected": true,
+   "matching_rules": [
+    "Processes Accessing the Microphone and Webcam"
+   ],
+   "rank: Sigma level": 2.5,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 3.0
+  },
+  {
+   "id": "SDWIN-200721232741",
+   "title": "Empire Regsvr32 Execution",
+   "events": 2390,
+   "techniques": [
+    "T1218",
+    "T1218.010"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 15,
+   "alerts": 25,
+   "detected": true,
+   "matching_rules": [
+    "Network Connection Initiated By Regsvr32.EXE",
+    "Potentially Suspicious Child Process Of Regsvr32",
+    "Potentially Suspicious Regsvr32 HTTP IP Pattern",
+    "Potentially Suspicious Regsvr32 HTTP/FTP Pattern",
+    "Scripting/CommandLine Process Spawned Regsvr32"
+   ],
+   "rank: Sigma level": 2.67,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.2
+  },
+  {
+   "id": "SDWIN-200722001847",
+   "title": "Empire Elevated Registry Run Keys",
+   "events": 657,
+   "techniques": [
+    "T1547",
+    "T1547.001"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "rules_fired": 3,
+   "alerts": 7,
+   "detected": true,
+   "matching_rules": [
+    "CurrentVersion Autorun Keys Modification",
+    "Suspicious PowerShell In Registry Run Keys"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-200724174200",
+   "title": "Covenant Remote WMI Eventing ActiveScriptEventConsumers",
+   "events": 3719,
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 6,
+   "alerts": 33,
+   "detected": true,
+   "matching_rules": [
+    "WMI Event Consumer Created Named Pipe"
+   ],
+   "rank: Sigma level": 3.0,
+   "rank: Rarity": 2.0,
+   "rank: Level, then rarity": 2.0,
+   "rank: Rarity, then level": 2.0,
+   "rank: Most alerts first": 5.5
+  },
+  {
+   "id": "SDWIN-200805020926",
+   "title": "Covenant DCSync",
+   "events": 869,
+   "techniques": [
+    "T1003",
+    "T1003.006"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 2,
+   "alerts": 8,
+   "detected": true,
+   "matching_rules": [
+    "Active Directory Replication from Non Machine Account - DcSync Indicator"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-200805034820",
+   "title": "Covenant SC.exe Utility Query",
+   "events": 629,
+   "techniques": [
+    "T1021",
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 1,
+   "alerts": 3,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200806012009",
+   "title": "Covenant SharpSC Query",
+   "events": 349,
+   "techniques": [
+    "T1021",
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 1,
+   "alerts": 5,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200806015757",
+   "title": "Covenant Remote File Copy",
+   "events": 506,
+   "techniques": [
+    "T1021",
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 2,
+   "alerts": 3,
+   "detected": true,
+   "matching_rules": [
+    "SMB Create Remote File Admin Share"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-200806022635",
+   "title": "Covenant SharpSC Create",
+   "events": 3390,
+   "techniques": [
+    "T1021",
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 1,
+   "alerts": 16,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200806030120",
+   "title": "Covenant SharpSC Start",
+   "events": 6046,
+   "techniques": [
+    "T1021",
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 7,
+   "alerts": 199,
+   "detected": true,
+   "matching_rules": [
+    "Suspicious WSMAN Provider Image Loads"
+   ],
+   "rank: Sigma level": 3.0,
+   "rank: Rarity": 3.0,
+   "rank: Level, then rarity": 3.0,
+   "rank: Rarity, then level": 3.0,
+   "rank: Most alerts first": 6.0
+  },
+  {
+   "id": "SDWIN-200806031938",
+   "title": "Covenant SharpSC Stop Service",
+   "events": 1264,
+   "techniques": [
+    "T1021",
+    "T1021.002"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 3,
+   "alerts": 9,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200806035621",
+   "title": "Covenant SharpWMI Exec",
+   "events": 2343,
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 4,
+   "alerts": 19,
+   "detected": true,
+   "matching_rules": [
+    "WmiPrvSE Spawned A Process"
+   ],
+   "rank: Sigma level": 2.0,
+   "rank: Rarity": 2.0,
+   "rank: Level, then rarity": 2.0,
+   "rank: Rarity, then level": 2.0,
+   "rank: Most alerts first": 3.5
+  },
+  {
+   "id": "SDWIN-200806115603",
+   "title": "Covenant PowerShell Remoting Command",
+   "events": 4284,
+   "techniques": [
+    "T1021",
+    "T1021.006"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 14,
+   "alerts": 149,
+   "detected": true,
+   "matching_rules": [
+    "Potential Remote PowerShell Session Initiated",
+    "Remote LSASS Process Access Through Windows Remote Management",
+    "Remote PowerShell Session Host Process (WinRM)",
+    "Suspicious WSMAN Provider Image Loads"
+   ],
+   "rank: Sigma level": 1.67,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 4.0
+  },
+  {
+   "id": "SDWIN-200806130039",
+   "title": "Covenant GetDomainGroup Domain Admins",
+   "events": 619,
+   "techniques": [
+    "T1069",
+    "T1069.002"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 2,
+   "alerts": 3,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200807103913",
+   "title": "Empire Mimikatz Lsadump LSA Patch",
+   "events": 6982,
+   "techniques": [
+    "T1003",
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 6,
+   "alerts": 17,
+   "detected": true,
+   "matching_rules": [
+    "LSASS Access From Non System Account",
+    "Password Dumper Activity on LSASS",
+    "Potential Credential Dumping Activity Via LSASS",
+    "Potentially Suspicious AccessMask Requested From LSASS"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.5
+  },
+  {
+   "id": "SDWIN-200904032946",
+   "title": "Invoke BypassUAC FodHelper",
+   "events": 4139,
+   "techniques": [
+    "T1548",
+    "T1548.002"
+   ],
+   "tactics": [
+    "TA0004"
+   ],
+   "rules_fired": 18,
+   "alerts": 136,
+   "detected": true,
+   "matching_rules": [
+    "Bypass UAC Using DelegateExecute",
+    "Bypass UAC via Fodhelper.exe",
+    "HackTool - Empire PowerShell UAC Bypass",
+    "Shell Open Registry Keys Manipulation"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.4,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 8.67
+  },
+  {
+   "id": "SDWIN-200914080546",
+   "title": "Empire Remote WMIC Add User",
+   "events": 12278,
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 10,
+   "alerts": 32,
+   "detected": true,
+   "matching_rules": [
+    "Process Creation Attempt via Wmic.EXE",
+    "WMIC Remote Command Execution",
+    "WmiPrvSE Spawned A Process"
+   ],
+   "rank: Sigma level": 1.25,
+   "rank: Rarity": 3.0,
+   "rank: Level, then rarity": 1.5,
+   "rank: Rarity, then level": 1.5,
+   "rank: Most alerts first": 3.0
+  },
+  {
+   "id": "SDWIN-200916232559",
+   "title": "Mimikatz Netlogon Unauthenticated NetrServerAuthenticate2",
+   "events": 790,
+   "techniques": [
+    "T1210"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 3,
+   "alerts": 10,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200917174542",
+   "title": "DCOM ExecuteExcel4macro",
+   "events": 8121,
+   "techniques": [
+    "T1021",
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 4,
+   "alerts": 20,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200918145959",
+   "title": "DCOM RegisterXLL",
+   "events": 5504,
+   "techniques": [
+    "T1021",
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 4,
+   "alerts": 200,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-200921001437",
+   "title": "Empire Invoke WMI",
+   "events": 6383,
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 14,
+   "alerts": 320,
+   "detected": true,
+   "matching_rules": [
+    "Potential WMI Lateral Movement WmiPrvSE Spawned PowerShell",
+    "WmiPrvSE Spawned A Process"
+   ],
+   "rank: Sigma level": 5.67,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 5.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 5.5
+  },
+  {
+   "id": "SDWIN-200921175806",
+   "title": "Empire Elevated Scheduled Tasks",
+   "events": 59399,
+   "techniques": [
+    "T1053",
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "rules_fired": 24,
+   "alerts": 291,
+   "detected": true,
+   "matching_rules": [
+    "Scheduled Task Creation Via Schtasks.EXE",
+    "Schtasks Creation Or Modification With SYSTEM Privileges",
+    "Suspicious Command Patterns In Scheduled Task Creation",
+    "Suspicious Schtasks Schedule Type With High Privileges"
+   ],
+   "rank: Sigma level": 2.67,
+   "rank: Rarity": 1.33,
+   "rank: Level, then rarity": 1.5,
+   "rank: Rarity, then level": 1.5,
+   "rank: Most alerts first": 7.8
+  },
+  {
+   "id": "SDWIN-200921230246",
+   "title": "Rubeus Elevated ASKTGT CreateNetOnly",
+   "events": 3590,
+   "techniques": [
+    "T1003",
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 10,
+   "alerts": 17,
+   "detected": true,
+   "matching_rules": [
+    "HackTool - Generic Process Access",
+    "HackTool - Rubeus Execution"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 3.67,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 2.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-200922042230",
+   "title": "Empire Powerdump Extract Hashes",
+   "events": 1182,
+   "techniques": [
+    "T1003",
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 6,
+   "alerts": 20,
+   "detected": true,
+   "matching_rules": [
+    "LSASS Access From Non System Account",
+    "Potentially Suspicious AccessMask Requested From LSASS"
+   ],
+   "rank: Sigma level": 2.33,
+   "rank: Rarity": 4.0,
+   "rank: Level, then rarity": 3.0,
+   "rank: Rarity, then level": 4.0,
+   "rank: Most alerts first": 4.33
+  },
+  {
+   "id": "SDWIN-201009173318",
+   "title": "Covenant Remote WMI Wbemcomn DLL Hijacking",
+   "events": 8947,
+   "techniques": [
+    "T1047"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0008"
+   ],
+   "rules_fired": 21,
+   "alerts": 216,
+   "detected": true,
+   "matching_rules": [
+    "T1047 Wmiprvse Wbemcomn DLL Hijack",
+    "WMIC Remote Command Execution",
+    "Wmiprvse Wbemcomn DLL Hijack",
+    "Wmiprvse Wbemcomn DLL Hijack - File"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 5.0
+  },
+  {
+   "id": "SDWIN-201009183000",
+   "title": "Covenant Remote DCOM Iertutil DLL Hijacking",
+   "events": 37814,
+   "techniques": [
+    "T1021",
+    "T1021.003"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 15,
+   "alerts": 42,
+   "detected": true,
+   "matching_rules": [
+    "DCOM InternetExplorer.Application Iertutil DLL Hijack - Security",
+    "Potential DCOM InternetExplorer.Application DLL Hijack",
+    "Potential DCOM InternetExplorer.Application DLL Hijack - Image Load",
+    "SMB Create Remote File Admin Share"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 2.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 3.5
+  },
+  {
+   "id": "SDWIN-201012183248",
+   "title": "Covenant Wuauclt CreateRemoteThread Execution",
+   "events": 1326,
+   "techniques": [
+    "T1218"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 5,
+   "alerts": 16,
+   "detected": true,
+   "matching_rules": [
+    "Proxy Execution Via Wuauclt.EXE"
+   ],
+   "rank: Sigma level": 1.5,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 3.0
+  },
+  {
+   "id": "SDWIN-201017061100",
+   "title": "WMIC Remote XSL Jscript Execution",
+   "events": 1364,
+   "techniques": [
+    "T1220"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 4,
+   "alerts": 7,
+   "detected": true,
+   "matching_rules": [
+    "Potential Remote SquiblyTwo Technique Execution",
+    "WMIC Loading Scripting Libraries"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.5,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-201018195009",
+   "title": "Lsass Memory Dump via Comsvcs.dll",
+   "events": 184,
+   "techniques": [
+    "T1003",
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 8,
+   "alerts": 14,
+   "detected": true,
+   "matching_rules": [
+    "LSASS Access From Non System Account",
+    "LSASS Dump Keyword In CommandLine",
+    "LSASS Process Memory Dump Files",
+    "Lsass Memory Dump via Comsvcs DLL",
+    "Potential Credential Dumping Activity Via LSASS",
+    "Potentially Suspicious AccessMask Requested From LSASS",
+    "Process Memory Dump Via Comsvcs.DLL"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201018225619",
+   "title": "Lsass Memory Dump via Syscalls",
+   "events": 118,
+   "techniques": [
+    "T1003",
+    "T1003.001"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 7,
+   "alerts": 11,
+   "detected": true,
+   "matching_rules": [
+    "HackTool - Dumpert Process Dumper Default File",
+    "HackTool - Dumpert Process Dumper Execution",
+    "Hacktool Execution - Imphash",
+    "LSASS Memory Access by Tool With Dump Keyword In Name",
+    "Potential Credential Dumping Activity Via LSASS",
+    "Potentially Suspicious AccessMask Requested From LSASS",
+    "Suspicious Process Access to LSASS with Dbgcore/Dbghelp DLLs"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201019002900",
+   "title": "SAM Copy via Esentutl VSS",
+   "events": 915,
+   "techniques": [
+    "T1003",
+    "T1003.002"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 6,
+   "alerts": 44,
+   "detected": true,
+   "matching_rules": [
+    "Copying Sensitive Files with Credential Data",
+    "Esentutl Volume Shadow Copy Service Keys",
+    "Potential SAM Database Dump",
+    "VSSAudit Security Event Source Registration"
+   ],
+   "rank: Sigma level": 1.5,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201019033054",
+   "title": "Psexec Reg LSA Secrets Dump",
+   "events": 286,
+   "techniques": [
+    "T1003",
+    "T1003.004"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 9,
+   "alerts": 13,
+   "detected": true,
+   "matching_rules": [
+    "Dumping of Sensitive Hives Via Reg.EXE"
+   ],
+   "rank: Sigma level": 2.0,
+   "rank: Rarity": 9.0,
+   "rank: Level, then rarity": 3.0,
+   "rank: Rarity, then level": 9.0,
+   "rank: Most alerts first": 2.5
+  },
+  {
+   "id": "SDWIN-201019224718",
+   "title": "Logon Scripts via UserInitMprLogonScript",
+   "events": 122,
+   "techniques": [
+    "T1037",
+    "T1037.001"
+   ],
+   "tactics": [
+    "TA0003"
+   ],
+   "rules_fired": 4,
+   "alerts": 5,
+   "detected": true,
+   "matching_rules": [
+    "Potential Persistence Via Logon Scripts - CommandLine",
+    "Potential Persistence Via Logon Scripts - Registry"
+   ],
+   "rank: Sigma level": 1.5,
+   "rank: Rarity": 1.67,
+   "rank: Level, then rarity": 1.5,
+   "rank: Rarity, then level": 1.5,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201019232515",
+   "title": "Mavinject Process DLL Injection",
+   "events": 509,
+   "techniques": [
+    "T1055"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 5,
+   "alerts": 7,
+   "detected": true,
+   "matching_rules": [
+    "Mavinject Inject DLL Into Running Process",
+    "Remote Thread Creation In Uncommon Target Image",
+    "Renamed Mavinject.EXE Execution",
+    "Uncommon Process Access Rights For Target Image"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201020013208",
+   "title": "UI Prompt For Credentials Function",
+   "events": 163,
+   "techniques": [
+    "T1056",
+    "T1056.002"
+   ],
+   "tactics": [
+    "TA0006",
+    "TA0009"
+   ],
+   "rules_fired": 0,
+   "alerts": 0,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201021001911",
+   "title": "Netsh Open FW Proxy Ports",
+   "events": 2366,
+   "techniques": [
+    "T1562",
+    "T1562.004"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 2,
+   "alerts": 4,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201021204544",
+   "title": "Service Modification Fax",
+   "events": 437,
+   "techniques": [
+    "T1543",
+    "T1543.003"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0004"
+   ],
+   "rules_fired": 6,
+   "alerts": 12,
+   "detected": true,
+   "matching_rules": [
+    "Potential Persistence Attempt Via Existing Service Tampering",
+    "Suspicious Service Path Modification"
+   ],
+   "rank: Sigma level": 2.5,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201021232814",
+   "title": "Internet Explorer Version Discovery",
+   "events": 68,
+   "techniques": [
+    "T1518"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 1,
+   "alerts": 2,
+   "detected": true,
+   "matching_rules": [
+    "Detected Windows Software Discovery"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201022002145",
+   "title": "HH Execution of Local Compiled HTML Payload",
+   "events": 1221,
+   "techniques": [
+    "T1218",
+    "T1218.001"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 6,
+   "alerts": 10,
+   "detected": true,
+   "matching_rules": [
+    "HH.EXE Execution",
+    "HTML Help HH.EXE Suspicious Child Process",
+    "Legitimate Application Writing Files In Uncommon Location"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.25
+  },
+  {
+   "id": "SDWIN-201022013121",
+   "title": "Control Panel Execution",
+   "events": 1291,
+   "techniques": [
+    "T1218",
+    "T1218.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 5,
+   "alerts": 7,
+   "detected": true,
+   "matching_rules": [
+    "Control Panel Items",
+    "Potentially Suspicious Rundll32 Activity",
+    "Unsigned DLL Loaded by Windows Utility"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.5
+  },
+  {
+   "id": "SDWIN-201022015432",
+   "title": "CMSTP Proxy Execution",
+   "events": 1166,
+   "techniques": [
+    "T1218",
+    "T1218.003"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 8,
+   "alerts": 11,
+   "detected": true,
+   "matching_rules": [
+    "Bypass UAC via CMSTP",
+    "CMSTP App Paths Registry Key Modification",
+    "CMSTP Execution Process Access",
+    "CMSTP UAC Bypass via COM Object Access"
+   ],
+   "rank: Sigma level": 1.2,
+   "rank: Rarity": 1.4,
+   "rank: Level, then rarity": 1.2,
+   "rank: Rarity, then level": 1.2,
+   "rank: Most alerts first": 2.0
+  },
+  {
+   "id": "SDWIN-201022022144",
+   "title": "Mshta Javascript GetObject Sct",
+   "events": 1151,
+   "techniques": [
+    "T1218",
+    "T1218.005"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 5,
+   "alerts": 18,
+   "detected": true,
+   "matching_rules": [
+    "Legitimate Application Writing Files In Uncommon Location",
+    "Remotely Hosted HTA File Executed Via Mshta.EXE",
+    "Suspicious JavaScript Execution Via Mshta.EXE"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 2.33
+  },
+  {
+   "id": "SDWIN-201022025808",
+   "title": "Mshta VBScript Execute PowerShell",
+   "events": 1127,
+   "techniques": [
+    "T1218",
+    "T1218.005"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 8,
+   "alerts": 20,
+   "detected": true,
+   "matching_rules": [
+    "MSHTA Execution with Suspicious File Extensions",
+    "Suspicious MSHTA Child Process"
+   ],
+   "rank: Sigma level": 1.33,
+   "rank: Rarity": 1.5,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 3.0
+  },
+  {
+   "id": "SDWIN-201022035214",
+   "title": "Mshta HTML Application (HTA) Execution",
+   "events": 1553,
+   "techniques": [
+    "T1218",
+    "T1218.005"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 10,
+   "alerts": 22,
+   "detected": true,
+   "matching_rules": [
+    "Suspicious MSHTA Child Process",
+    "Windows Shell/Scripting Processes Spawning Suspicious Programs"
+   ],
+   "rank: Sigma level": 1.67,
+   "rank: Rarity": 5.0,
+   "rank: Level, then rarity": 3.0,
+   "rank: Rarity, then level": 5.0,
+   "rank: Most alerts first": 3.0
+  },
+  {
+   "id": "SDWIN-201022042947",
+   "title": "PurpleSharp Active Directory Playbook I",
+   "events": 25993,
+   "techniques": [
+    "T1021",
+    "T1021.006",
+    "T1110",
+    "T1110.003",
+    "T1135",
+    "T1558",
+    "T1558.003"
+   ],
+   "tactics": [
+    "TA0006",
+    "TA0007",
+    "TA0008"
+   ],
+   "rules_fired": 20,
+   "alerts": 550,
+   "detected": true,
+   "matching_rules": [
+    "Kerberoasting Activity - Initial Query",
+    "Potential Remote PowerShell Session Initiated",
+    "Remote PowerShell Session Host Process (WinRM)",
+    "Suspicious Kerberos RC4 Ticket Encryption",
+    "Suspicious WSMAN Provider Image Loads"
+   ],
+   "rank: Sigma level": 3.0,
+   "rank: Rarity": 1.33,
+   "rank: Level, then rarity": 3.5,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 4.0
+  },
+  {
+   "id": "SDWIN-201023020513",
+   "title": "Register-CimProvider Execute Dll",
+   "events": 1316,
+   "techniques": [
+    "T1218"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 3,
+   "alerts": 7,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201023023651",
+   "title": "Bitsadmin Download Malicious File",
+   "events": 424,
+   "techniques": [
+    "T1197"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0005"
+   ],
+   "rules_fired": 4,
+   "alerts": 8,
+   "detected": true,
+   "matching_rules": [
+    "File Download Via Bitsadmin",
+    "File Download Via Bitsadmin To A Suspicious Target Folder",
+    "File With Suspicious Extension Downloaded Via Bitsadmin",
+    "Suspicious Download From File-Sharing Website Via Bitsadmin"
+   ],
+   "rank: Sigma level": 1.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201023031210",
+   "title": "PurpleSharp PE Injection CreateRemoteThread",
+   "events": 692,
+   "techniques": [
+    "T1055",
+    "T1055.002"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 6,
+   "alerts": 13,
+   "detected": true,
+   "matching_rules": [
+    "Remote Thread Creation In Uncommon Target Image",
+    "Uncommon Process Access Rights For Target Image"
+   ],
+   "rank: Sigma level": 4.0,
+   "rank: Rarity": 4.0,
+   "rank: Level, then rarity": 4.0,
+   "rank: Rarity, then level": 4.0,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201026235835",
+   "title": "Process Herpaderping Mimikatz",
+   "events": 282,
+   "techniques": [
+    "T1055"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 2,
+   "alerts": 3,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201028191914",
+   "title": "Windows Vault Web Credentials",
+   "events": 120,
+   "techniques": [
+    "T1055"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 0,
+   "alerts": 0,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201029001615",
+   "title": "Python HTTP Server",
+   "events": 2395,
+   "techniques": [
+    "T1059"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "rules_fired": 1,
+   "alerts": 4,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201029202324",
+   "title": "SharpView PCRE.NET",
+   "events": 267,
+   "techniques": [
+    "T1059"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "rules_fired": 5,
+   "alerts": 9,
+   "detected": true,
+   "matching_rules": [
+    "PCRE.NET Package Image Load",
+    "PCRE.NET Package Temp Files"
+   ],
+   "rank: Sigma level": 1.33,
+   "rank: Rarity": 1.33,
+   "rank: Level, then rarity": 1.33,
+   "rank: Rarity, then level": 1.33,
+   "rank: Most alerts first": 1.0
+  },
+  {
+   "id": "SDWIN-201102041306",
+   "title": "PowerShell HTTP Listener",
+   "events": 110,
+   "techniques": [
+    "T1059",
+    "T1059.001"
+   ],
+   "tactics": [
+    "TA0002"
+   ],
+   "rules_fired": 0,
+   "alerts": 0,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201102163918",
+   "title": "Seatbelt Group User Discovery",
+   "events": 451,
+   "techniques": [
+    "T1012"
+   ],
+   "tactics": [
+    "TA0007"
+   ],
+   "rules_fired": 1,
+   "alerts": 2,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-201219070027",
+   "title": "Remote Scheduled Task Creation",
+   "events": 1041,
+   "techniques": [
+    "T1053",
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0003",
+    "TA0004",
+    "TA0008"
+   ],
+   "rules_fired": 6,
+   "alerts": 11,
+   "detected": true,
+   "matching_rules": [
+    "Scheduled Task Creation Via Schtasks.EXE",
+    "Schtasks Creation Or Modification With SYSTEM Privileges",
+    "Suspicious Command Patterns In Scheduled Task Creation",
+    "Suspicious Schtasks Schedule Type With High Privileges"
+   ],
+   "rank: Sigma level": 1.33,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 1.2
+  },
+  {
+   "id": "SDWIN-201219075059",
+   "title": "Remote Scheduled Task Modification",
+   "events": 2657,
+   "techniques": [
+    "T1053",
+    "T1053.005"
+   ],
+   "tactics": [
+    "TA0002",
+    "TA0003",
+    "TA0004",
+    "TA0008"
+   ],
+   "rules_fired": 4,
+   "alerts": 5,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-210314014019",
+   "title": "Exchange ProxyLogon SSRF RCE Vuln POC",
+   "events": 10487,
+   "techniques": [
+    "T1505",
+    "T1505.003"
+   ],
+   "tactics": [
+    "TA0003",
+    "TA0002"
+   ],
+   "rules_fired": 7,
+   "alerts": 32,
+   "detected": true,
+   "matching_rules": [
+    "Suspicious Process By Web Server Process"
+   ],
+   "rank: Sigma level": 2.5,
+   "rank: Rarity": 2.0,
+   "rank: Level, then rarity": 1.5,
+   "rank: Rarity, then level": 1.5,
+   "rank: Most alerts first": 3.5
+  },
+  {
+   "id": "SDWIN-210427020247",
+   "title": "Export ADFS Database Configuration Remotely",
+   "events": 285,
+   "techniques": [
+    "T0000"
+   ],
+   "tactics": [
+    "TA0008"
+   ],
+   "rules_fired": 0,
+   "alerts": 0,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-210611210814",
+   "title": "APT Simulator Cobalt Strike",
+   "events": 2611,
+   "techniques": [
+    "T1134",
+    "T1134.001",
+    "T1134.002"
+   ],
+   "tactics": [
+    "TA0004",
+    "TA0005"
+   ],
+   "rules_fired": 12,
+   "alerts": 36,
+   "detected": true,
+   "matching_rules": [
+    "Meterpreter or Cobalt Strike Getsystem Service Installation - Security",
+    "Potential Meterpreter/CobaltStrike Activity",
+    "Suspicious SYSTEM User Process Creation"
+   ],
+   "rank: Sigma level": 3.0,
+   "rank: Rarity": 2.67,
+   "rank: Level, then rarity": 3.0,
+   "rank: Rarity, then level": 3.0,
+   "rank: Most alerts first": 6.5
+  },
+  {
+   "id": "SDWIN-220630130349",
+   "title": "Disabling Windows Event Logging via Audit Policy Modification",
+   "events": 13645,
+   "techniques": [
+    "T1562",
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 7,
+   "alerts": 102,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-220703123711",
+   "title": "Disabling Process Command Line Logging via Registry Modification",
+   "events": 21457,
+   "techniques": [
+    "T1562",
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 2,
+   "alerts": 3,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-220705170038",
+   "title": "Modifying Security Event Log File Path via Modification of Log Configuration",
+   "events": 25208,
+   "techniques": [
+    "T1562",
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 6,
+   "alerts": 7,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-220708104215",
+   "title": "Stopping Event Log Service via Modification of Start Up Type",
+   "events": 17926,
+   "techniques": [
+    "T1562",
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 11,
+   "alerts": 34,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-220708104300",
+   "title": "Stopping Event Log Service after Stopping Depending Services",
+   "events": 55321,
+   "techniques": [
+    "T1562",
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 13,
+   "alerts": 72,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-220803205800",
+   "title": "Stopping Event Logging via Creation of MiniNt Registry Key",
+   "events": 47496,
+   "techniques": [
+    "T1562",
+    "T1562.002"
+   ],
+   "tactics": [
+    "TA0005"
+   ],
+   "rules_fired": 15,
+   "alerts": 81,
+   "detected": false,
+   "matching_rules": []
+  },
+  {
+   "id": "SDWIN-230718151900",
+   "title": "Dumping NTDS.dit using NTDSutil",
+   "events": 11184,
+   "techniques": [
+    "T1003",
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 10,
+   "alerts": 257,
+   "detected": true,
+   "matching_rules": [
+    "Invocation of Active Directory Diagnostic Tool (ntdsutil.exe)",
+    "NTDS.DIT Created",
+    "Suspicious Process Patterns NTDS.DIT Exfil",
+    "Suspicious Usage Of Active Directory Diagnostic Tool (ntdsutil.exe)",
+    "VSSAudit Security Event Source Registration"
+   ],
+   "rank: Sigma level": 2.0,
+   "rank: Rarity": 1.0,
+   "rank: Level, then rarity": 1.0,
+   "rank: Rarity, then level": 1.0,
+   "rank: Most alerts first": 5.0
+  },
+  {
+   "id": "SDWIN-230720004300",
+   "title": "Dumping NTDS.dit using NinjaCopy",
+   "events": 13969,
+   "techniques": [
+    "T1003",
+    "T1003.003"
+   ],
+   "tactics": [
+    "TA0006"
+   ],
+   "rules_fired": 13,
+   "alerts": 63,
+   "detected": false,
+   "matching_rules": []
+  }
+ ]
+}
