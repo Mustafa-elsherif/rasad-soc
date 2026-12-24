@@ -79,6 +79,20 @@ def main() -> None:
                 "recordings": len(rows),
                 "detected": sum(r["detected"] for r in rows),
             }
+    # How often a firing of each level names the attack it fired on, and which rule statuses fire.
+    by_level = {}
+    for level in LEVELS:
+        hits = [matches(set(rules[rid]["techniques"]), frozenset(rec["techniques"]))
+                for rec in recs for rid in rec["fired"] if rules[rid]["level"] == level]  # fmt: skip
+        if hits:
+            by_level[level] = {
+                "firings": len(hits),
+                "name_the_attack": sum(hits),
+                "share": round(sum(hits) / len(hits), 4),
+            }
+    statuses = Counter(r["status"] for r in rules.values())
+    status_fired = Counter(rules[rid]["status"] for rid in seen_in)
+    by_status = {s: {"rules": statuses[s], "fired": status_fired.get(s, 0)} for s in statuses}
     noisy = sorted(((c, rid) for rid, c in seen_in.items() if c >= n / 2), reverse=True)
     out = {
         "recordings": n, "events": sum(r["events"] for r in per),
@@ -88,7 +102,8 @@ def main() -> None:
         "median_rules_fired": statistics.median(r["rules_fired"] for r in per),
         "median_alerts": statistics.median(r["alerts"] for r in per),
         "noisy_rules": [{"title": rules[rid]["title"], "level": rules[rid]["level"], "recordings": c} for c, rid in noisy],
-        "triage": triage, "by_tactic": by_tactic, "per_recording": per,
+        "triage": triage, "by_tactic": by_tactic, "by_level": by_level, "by_status": by_status,
+        "per_recording": per,
     }  # fmt: skip
     # What the page shows for each recording: every rule that fired, with what it needs to rank.
     site = [{"id": rec["id"], "title": rec["title"], "techniques": rec["techniques"], "tactics": rec["tactics"],
