@@ -40,6 +40,20 @@ The levels are honest in order: higher levels are right more often. But two thir
 
 Of the rules that fired, 228 have status test, 14 stable and 6 experimental; 14 of the 54 stable rules fired at all.
 
+## Deploying fewer rules
+
+Teams rarely switch on every rule. What each common choice keeps:
+
+| Rules switched on | Rules | Recordings caught | Alerts per recording, median |
+|---|---|---|---|
+| All | 2,425 | 65 | 17 |
+| Medium and above | 2,260 | 64 | 9 |
+| High and critical only | 1,231 | 47 | 4 |
+| Stable and test | 2,244 | 65 | 16 |
+| Stable only | 54 | 10 | 0 |
+
+Dropping low and informational rules halves the alerts and loses one recording. Keeping only "stable" rules, the status SigmaHQ gives its most tested rules, loses almost everything: few rules ever reach it.
+
 ## Caught, by tactic
 
 | Tactic | Caught |
