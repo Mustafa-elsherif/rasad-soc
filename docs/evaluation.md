@@ -76,7 +76,7 @@ Severity alone ties often: five levels for a median of five rules. Rarity breaks
 | Stopping Event Logging via Creation of MiniNt Registry Key | T1562 | 15 |
 | Dumping NTDS.dit using NinjaCopy | T1003 | 13 |
 
-Discovery commands (net group, net localgroup) and remote service use through DCOM or sc.exe are the largest group; Sigma rules for them exist but look for the command line, which these recordings often only show through the Security log without it. Turning off event logging is the other large group, and it is hard to see from the logs it turns off.
+Most misses are discovery commands (net group, net localgroup), remote execution through DCOM or the service manager, and turning event logging off, which is hard to see from the logs it turns off. Whether a rule exists for each and does not fit these recordings, or no rule exists, is not checked here.
 
 ## Limits
 
