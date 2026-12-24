@@ -40,7 +40,7 @@ Severity is honest in order (a critical firing names the attack 69% of the time,
 
 <p align="center"><img src="docs/images/phone.webp" width="300" alt="The comparison on a phone"></p>
 
-The rules catch persistence best (11 of 12) and discovery worst (4 of 10). Of the 34 recordings missed, only 4 set off no rule at all; the others set off only unrelated ones. The [evaluation](docs/evaluation.md) lists them all.
+Switching off low and informational rules halves the alerts and loses one caught recording; switching on only "stable" rules catches 10. The rules catch persistence best (11 of 12) and discovery worst (4 of 10). Of the 34 recordings missed, only 4 set off no rule at all; the others set off only unrelated ones. The [evaluation](docs/evaluation.md) lists them all.
 
 ## Run it
 
