@@ -10,7 +10,18 @@ readme = "README.md"
 license = "MIT"
 authors = [{ name = "Mustafa ElSherif" }]
 requires-python = ">=3.11"
+keywords = ["sigma", "detection engineering", "soc", "alert triage", "mitre att&ck", "windows event logs"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Intended Audience :: Information Technology",
+]
 dependencies = ["pyyaml>=6"]
+
+[project.urls]
+Homepage = "https://mustafa-elsherif.github.io/rasad-soc/"
+Source = "https://github.com/Mustafa-elsherif/rasad-soc"
+Evaluation = "https://github.com/Mustafa-elsherif/rasad-soc/blob/main/docs/evaluation.md"
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
