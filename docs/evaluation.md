@@ -24,6 +24,22 @@ Raw numbers: [`results.json`](results.json). Run `python scripts/run_rules.py &&
 
 Severity alone ties often: five levels for a median of five rules. Rarity breaks the ties well because the background of the lab is the same in every recording, so the rules it sets off fire everywhere. In a real network the same idea needs a baseline from the network itself.
 
+## What a level is worth
+
+How often a rule firing of each Sigma level names the technique of the recording it fired on:
+
+| Level | Firings | Name the attack |
+|---|---|---|
+| critical | 13 | 69% |
+| high | 233 | 34% |
+| medium | 250 | 26% |
+| low | 94 | 11% |
+| informational | 133 | 2% |
+
+The levels are honest in order: higher levels are right more often. But two thirds of high-level firings point at something other than the recorded attack, which is why severity alone puts the right alert first only half the time.
+
+Of the rules that fired, 228 have status test, 14 stable and 6 experimental; 14 of the 54 stable rules fired at all.
+
 ## Caught, by tactic
 
 | Tactic | Caught |
