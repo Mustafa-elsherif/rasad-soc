@@ -50,6 +50,12 @@ class RuleSet:
                 rules.append(rule)
         return cls(dict(by_source), rules, refused)
 
+    def keep(self, test) -> RuleSet:
+        """A rule set with only the rules for which test(rule) is true."""
+        by_source = {k: [r for r in v if test(r)] for k, v in self.by_source.items()}
+        return RuleSet({k: v for k, v in by_source.items() if v},
+                       [r for r in self.rules if test(r)], self.refused)  # fmt: skip
+
     def alerts(self, events: Iterable[Event]) -> Iterable[tuple[Rule, Event]]:
         for e in events:
             for source in logsource.sources(e):
