@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Rasad · which alert to read first</title>
+<meta name="description" content="99 recorded attacks replayed through 2,425 community Sigma rules: what they catch, what they miss, and which alert an analyst should open first.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="words">
+    <p class="mark"><span lang="ar" dir="rtl">رَصْد</span> Rasad</p>
+    <h1>Two in three attacks trip a rule. <em>The hard part is reading the right alert first.</em></h1>
+    <p class="lead">Rasad replays 99 attacks that OTRF recorded on a Windows lab, three quarters of a million events, through all 2,425 of SigmaHQ's Windows detection rules. It reports which attacks the rules catch, which they miss, and how an analyst should order the alerts so the real one comes first.</p>
+    <dl class="tally">
+      <div><dt>Attacks caught by a rule naming their technique</dt><dd id="h-caught">–</dd></div>
+      <div><dt>Right alert first, ordering by severity</dt><dd id="h-level">–</dd></div>
+      <div><dt>Right alert first, by severity then rarity</dt><dd id="h-best">–</dd></div>
+    </dl>
+  </div>
+  <figure class="mirror">
+    <img src="photos/mirror.webp" alt="The 74-inch glass mirror disc cast for Egypt's Helwan observatory, standing in its iron ring at the Grubb Parsons works, 1948" width="560" height="655">
+    <figcaption>The 74-inch mirror made for Egypt's observatory at Helwan, 1948. Tyne &amp; Wear Archives &amp; Museums.</figcaption>
+  </figure>
+</header>
+
+<main>
+  <section aria-labelledby="o-title">
+    <div class="head">
+      <h2 id="o-title">Which alert first?</h2>
+      <p>Each recording sets off a handful of rules, most of them noise. Order them five ways and see where the first rule that names the attack's real technique lands. Rarity is how many of the other 98 recordings the rule also fired in.</p>
+    </div>
+    <div id="orders" class="orders"></div>
+  </section>
+
+  <section aria-labelledby="p-title">
+    <div class="head">
+      <h2 id="p-title">Open a recording</h2>
+      <p>Pick one and an ordering. Rules that name the recording's technique are marked.</p>
+    </div>
+    <div class="pick">
+      <label>Recording <select id="rec"></select></label>
+      <label>Order by <select id="order"></select></label>
+    </div>
+    <p id="rec-note" class="note"></p>
+    <ol id="queue" class="queue"></ol>
+  </section>
+
+  <section aria-labelledby="t-title">
+    <div class="head">
+      <h2 id="t-title">Caught, tactic by tactic</h2>
+      <p>A recording counts as caught when any rule that fired names one of its ATT&amp;CK techniques.</p>
+    </div>
+    <div id="tactics" class="tactics"></div>
+  </section>
+
+  <section aria-labelledby="m-title">
+    <div class="head">
+      <h2 id="m-title">What slipped past</h2>
+      <p id="missed-note"></p>
+    </div>
+    <ul id="missed" class="missed"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Data: <a href="https://github.com/OTRF/Security-Datasets">Security-Datasets</a> by the Open Threat Research Forge, MIT licence; rules: <a href="https://github.com/SigmaHQ/sigma">SigmaHQ</a>, Detection Rule License 1.1, both at pinned commits. Photograph: the Helwan 74-inch mirror, Grubb Parsons collection, Tyne &amp; Wear Archives &amp; Museums, no known restrictions. Type: Instrument Serif, Public Sans, IBM Plex Mono and Reem Kufi, SIL Open Font License.</p>
+  <p>Built by <a href="https://github.com/Mustafa-elsherif">Mustafa ElSherif</a> · <a href="https://github.com/Mustafa-elsherif/rasad-soc">Code and results</a> · MIT licence</p>
+</footer>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
