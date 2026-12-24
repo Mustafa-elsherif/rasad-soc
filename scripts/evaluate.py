@@ -93,6 +93,23 @@ def main() -> None:
     statuses = Counter(r["status"] for r in rules.values())
     status_fired = Counter(rules[rid]["status"] for rid in seen_in)
     by_status = {s: {"rules": statuses[s], "fired": status_fired.get(s, 0)} for s in statuses}
+    # The same question for a team that deploys only some statuses or levels.
+    subsets = {"stable only": lambda r: r["status"] == "stable",
+               "stable and test": lambda r: r["status"] in ("stable", "test"),
+               "high and critical only": lambda r: r["level"] in ("high", "critical"),
+               "medium and above": lambda r: r["level"] in ("medium", "high", "critical")}  # fmt: skip
+    deployed = {}
+    for name, keep in subsets.items():
+        caught_n = sum(any(matches(set(rules[rid]["techniques"]), frozenset(rec["techniques"]))
+                           for rid in rec["fired"] if keep(rules[rid])) for rec in recs)  # fmt: skip
+        alerts = statistics.median(
+            sum(c for rid, c in rec["fired"].items() if keep(rules[rid])) for rec in recs
+        )
+        deployed[name] = {
+            "rules": sum(keep(r) for r in rules.values()),
+            "caught": caught_n,
+            "median_alerts": alerts,
+        }
     noisy = sorted(((c, rid) for rid, c in seen_in.items() if c >= n / 2), reverse=True)
     out = {
         "recordings": n, "events": sum(r["events"] for r in per),
@@ -102,7 +119,7 @@ def main() -> None:
         "median_rules_fired": statistics.median(r["rules_fired"] for r in per),
         "median_alerts": statistics.median(r["alerts"] for r in per),
         "noisy_rules": [{"title": rules[rid]["title"], "level": rules[rid]["level"], "recordings": c} for c, rid in noisy],
-        "triage": triage, "by_tactic": by_tactic, "by_level": by_level, "by_status": by_status,
+        "triage": triage, "by_tactic": by_tactic, "by_level": by_level, "by_status": by_status, "deployed": deployed,
         "per_recording": per,
     }  # fmt: skip
     # What the page shows for each recording: every rule that fired, with what it needs to rank.
