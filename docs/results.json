@@ -88,6 +88,47 @@
    "detected": 1
   }
  },
+ "by_level": {
+  "critical": {
+   "firings": 13,
+   "name_the_attack": 9,
+   "share": 0.6923
+  },
+  "high": {
+   "firings": 233,
+   "name_the_attack": 80,
+   "share": 0.3433
+  },
+  "medium": {
+   "firings": 250,
+   "name_the_attack": 65,
+   "share": 0.26
+  },
+  "low": {
+   "firings": 94,
+   "name_the_attack": 10,
+   "share": 0.1064
+  },
+  "informational": {
+   "firings": 133,
+   "name_the_attack": 3,
+   "share": 0.0226
+  }
+ },
+ "by_status": {
+  "test": {
+   "rules": 2190,
+   "fired": 228
+  },
+  "experimental": {
+   "rules": 181,
+   "fired": 6
+  },
+  "stable": {
+   "rules": 54,
+   "fired": 14
+  }
+ },
  "per_recording": [
   {
    "id": "SDWIN-190301125905",
