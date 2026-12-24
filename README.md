@@ -32,7 +32,7 @@ A security operations centre lives on alerts, and most alerts are noise. Rasad t
 | Sigma level alone | 49% | 86% | 0.67 |
 | Most alerts first | 28% | 66% | 0.50 |
 
-Rarity is how many of the other 98 recordings the same rule also fired in. Ordering by severity alone leaves many ties; breaking them with rarity puts the attack first in two cases out of three, and ordering by alert volume, as a busy dashboard does, is the worst of all.
+Severity is honest in order (a critical firing names the attack 69% of the time, an informational one 2%), but two thirds of high-level firings point elsewhere. Rarity is how many of the other 98 recordings the same rule also fired in. Ordering by severity alone leaves many ties; breaking them with rarity puts the attack first in two cases out of three, and ordering by alert volume, as a busy dashboard does, is the worst of all.
 
 ![Five orders compared](docs/images/orders.webp)
 
