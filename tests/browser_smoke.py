@@ -33,6 +33,8 @@ def exercise(page, base, width):
     page.select_option("#rec", index=0)
     assert page.locator(".tactic").count() >= 6
     assert page.locator("#missed li").count() == 34
+    assert page.locator("#levels .tactic").count() == 5
+    assert "stable" in page.inner_text("#deployed")
     assert page.evaluate("document.fonts.check('400 40px Serif')")
     assert page.evaluate("document.documentElement.scrollWidth") <= width
     assert not errors, errors
