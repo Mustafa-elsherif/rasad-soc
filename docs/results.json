@@ -129,6 +129,28 @@
    "fired": 14
   }
  },
+ "deployed": {
+  "stable only": {
+   "rules": 54,
+   "caught": 10,
+   "median_alerts": 0
+  },
+  "stable and test": {
+   "rules": 2244,
+   "caught": 65,
+   "median_alerts": 16
+  },
+  "high and critical only": {
+   "rules": 1231,
+   "caught": 47,
+   "median_alerts": 4
+  },
+  "medium and above": {
+   "rules": 2260,
+   "caught": 64,
+   "median_alerts": 9
+  }
+ },
  "per_recording": [
   {
    "id": "SDWIN-190301125905",
