@@ -66,3 +66,14 @@ $("tactics").replaceChildren(...Object.entries(results.by_tactic).sort((a, b) =>
 const missed = results.per_recording.filter((r) => !r.detected);
 $("missed-note").textContent = `${missed.length} recordings set off no rule that names their technique. In ${missed.filter((r) => r.rules_fired === 0).length} of them no rule fired at all; in the rest, only unrelated ones did.`;
 $("missed").replaceChildren(...missed.map((r) => { const li = make("li", "", r.title); li.append(make("small", "", r.techniques.filter((t) => !t.includes(".")).join(", "))); return li; }));
+
+$("levels").replaceChildren(...Object.entries(results.by_level).map(([level, v]) => {
+  const row = make("div", "tactic"), bar = make("div", "bar"), fill = make("i");
+  fill.style.width = pct(v.share); fill.style.background = "var(--hit)"; bar.append(fill);
+  bar.setAttribute("role", "img"); bar.setAttribute("aria-label", `${level}: ${pct(v.share)} of ${v.firings} firings name the attack`);
+  row.append(make("span", "", level), bar, make("span", "", `${pct(v.share)} of ${v.firings}`));
+  row.firstChild.style.textAlign = "start"; row.firstChild.style.font = "inherit"; row.firstChild.style.color = "inherit";
+  return row;
+}));
+const dep = results.deployed;
+$("deployed").textContent = `With medium and above only: ${dep["medium and above"].caught} of ${results.recordings} caught, a median of ${dep["medium and above"].median_alerts} alerts per recording instead of ${results.median_alerts}. High and critical only: ${dep["high and critical only"].caught}. Only rules SigmaHQ marks stable: ${dep["stable only"].caught}.`;
