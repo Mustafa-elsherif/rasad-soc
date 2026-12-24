@@ -52,7 +52,7 @@ rasad scan data/Security-Datasets/datasets/atomic/windows/credential_access/host
 
 Or with Docker: `docker build -t rasad . && docker run --rm rasad sh -c 'rasad fetch && rasad scan <file>'`.
 
-`scan` reads a zip, a tar.gz or a file of JSON lines, runs the rules and lists those that fired, severity first, then rarity. To repeat every number: `python scripts/run_rules.py && python scripts/evaluate.py`, about three minutes on two cores.
+`scan` reads a zip, a tar.gz or a file of JSON lines, runs the rules and lists those that fired, severity first, then rarity. `--min-level medium` leaves out low and informational rules; `--json` prints the list for another tool. To repeat every number: `python scripts/run_rules.py && python scripts/evaluate.py`, about three minutes on two cores.
 
 ## The engine
 
