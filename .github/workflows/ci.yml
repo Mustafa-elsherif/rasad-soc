@@ -53,5 +53,5 @@ jobs:
       - name: The image fetches the pinned sources and sees the LSASS access
         run: |
           docker build -t rasad .
-          docker run --rm rasad sh -c 'rasad fetch >/dev/null && rasad scan data/Security-Datasets/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip' | tee out.txt
+          docker run --rm --entrypoint sh rasad -c 'rasad fetch >/dev/null && rasad scan data/Security-Datasets/datasets/atomic/windows/credential_access/host/empire_mimikatz_logonpasswords.zip' | tee out.txt
           grep -q "LSASS Access" out.txt
